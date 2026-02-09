@@ -1,0 +1,133 @@
+---
+title: Getting Started with InfoThoughts Data
+description: Step-by-step guide to set up your account and create your first documentation space in under 5 minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before you begin, ensure you have:
+- A valid email address for account creation
+- Browser access (Chrome, Firefox, or Safari recommended)
+- Optional: Team member emails for collaboration
+</Callout>
+
+## Create Your Account and First Space
+
+Follow these steps to get up and running quickly.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com/signup` and enter your email and password.
+
+    Choose your workspace name, such as `My Project Docs`.
+
+    <Image
+      src="https://via.placeholder.com/800x400/6366f1/fbfbfb?text=Sign+Up+Screen"
+      alt="Account creation screen showing email and password fields"
+      width="800"
+      height="400"
+    />
+  </Step>
+
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification email from InfoThoughts Data.
+
+    Click the verification link to activate your account.
+
+    <Callout kind="tip">
+      Didn't receive it? Check your spam folder or resend from the login page.
+    </Callout>
+  </Step>
+
+  <Step title="Create First Documentation Space" icon="folder-plus">
+    From the dashboard, click **New Space**.
+
+    Name it (e.g., `Project Alpha Docs`) and select a template like **Blank** or **Team Wiki**.
+
+    Your space is ready—start adding content!
+  </Step>
+
+  <Step title="Add and Organize Documents" icon="file-text">
+    Click **New Doc** to create your first page.
+
+    Use the sidebar to drag and drop pages into folders.
+
+    <Tabs>
+      <Tab title="Basic Structure" icon="layout">
+        ```
+        /Project Alpha Docs
+        ├── README.mdx
+        ├── API Reference
+        └── Getting Started
+        ```
+      </Tab>
+      <Tab title="With Folders" icon="folder">
+        Organize like this:
+        ```
+        /Project Alpha Docs
+        ├── Overview/
+        │   ├── Introduction.mdx
+        │   └── Features.mdx
+        └── Guides/
+            └── Quickstart.mdx
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Basic Navigation and Editing
+
+Once your space is set up:
+
+- **Navigate**: Use the left sidebar for pages and search bar for quick finds.
+- **Edit**: Click any page, use the rich text editor for markdown, or switch to code view with `Ctrl+E` (or `Cmd+E` on Mac).
+- **Collaborate**: Share space via **Invite Members** button—add emails and set roles (Viewer, Editor, Admin).
+
+<CodeGroup tabs="Markdown,HTML">
+```markdown
+# Welcome to My Docs
+
+## Quick Edit
+
+Add **bold** text, `inline code`, or lists:
+
+- Item 1
+- Item 2
+```
+```html
+&lt;h1&gt;Welcome to My Docs&lt;/h1&gt;
+
+&lt;p&gt;&lt;strong&gt;Quick Edit&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+```
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and team auth.
+  </Card>
+  <Card title="Advanced Editing" icon="edit-3" href="/introduction">
+    Explore components and custom layouts.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with new features.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Login fails**: Clear browser cache or try incognito mode.
+  - **Slow loading**: Ensure stable internet; spaces sync in real-time.
+  - **Permissions error**: Check your role in space settings.
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! You've created your first InfoThoughts Data space. Customize it for your projects and invite your team.
+</Callout>

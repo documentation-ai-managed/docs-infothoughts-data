@@ -1,0 +1,179 @@
+---
+title: Integrations and Extensions
+description: Connect InfoThoughts Data with third-party tools to enhance your workflow, including webhooks and API integrations.
+---
+
+## Overview
+
+Extend InfoThoughts Data by integrating with popular services like AWS S3 for storage, Slack for notifications, webhooks for real-time automation, and custom APIs for advanced extensions. These integrations help you build seamless workflows tailored to your needs.
+
+<Callout kind="tip">
+Review your InfoThoughts Data dashboard at `https://dashboard.example.com` to find integration settings under the `{integrations}` tab.
+</Callout>
+
+## Available Integrations
+
+Discover key integration options at a glance.
+
+<Columns cols={2}>
+  <Card title="AWS S3" icon="cloud" href="#aws-s3">
+    Store and retrieve files securely using AWS S3 buckets.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="#slack">
+    Send automated notifications to your Slack channels.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Trigger actions via incoming or outgoing webhooks.
+  </Card>
+  <Card title="Custom APIs" icon="code" href="#custom-apis">
+    Build extensions using our RESTful API endpoints.
+  </Card>
+</Columns>
+
+## AWS S3 Integration
+
+Connect InfoThoughts Data to AWS S3 to handle file uploads and downloads automatically.
+
+### Prerequisites
+Ensure you have an AWS account with S3 access and your credentials ready: `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+
+<Steps>
+  <Step title="Create S3 Bucket" icon="database">
+    Log in to the AWS Console and create a new S3 bucket named `infothoughts-data-bucket`.
+
+    Select the appropriate region matching your deployment.
+  </Step>
+  <Step title="Configure IAM Policy" icon="shield">
+    Create an IAM user with `s3:PutObject` and `s3:GetObject` permissions for your bucket.
+  </Step>
+  <Step title="Add Credentials" icon="settings">
+    In your InfoThoughts Data dashboard, navigate to Integrations > AWS S3 and enter your `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Upload a test file via the dashboard to verify the integration.
+  </Step>
+</Steps>
+
+## Slack Notifications
+
+Send real-time alerts from InfoThoughts Data to Slack channels for workflow updates.
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+    Use the Slack Web API to post messages.
+
+````javascript
+const slackToken = 'YOUR_SLACK_TOKEN';
+const channel = '#notifications';
+
+fetch('https://slack.com/api/chat.postMessage', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${slackToken}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    channel: channel,
+    text: 'Workflow completed successfully!'
+  })
+});
+````
+  </Tab>
+  <Tab title="Python" icon="code">
+    Install `slack-sdk` and send notifications.
+
+````python
+from slack_sdk import WebClient
+
+client = WebClient(token="YOUR_SLACK_TOKEN")
+client.chat_postMessage(
+    channel="#notifications",
+    text="Workflow completed successfully!"
+)
+````
+  </Tab>
+</Tabs>
+
+## Webhook Automation
+
+Set up webhooks to receive events from InfoThoughts Data or trigger external actions.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+````javascript
+const webhookUrl = 'https://your-webhook-url.com/webhook';
+
+fetch(webhookUrl, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    event: 'workflow.completed',
+    data: { id: '123', status: 'success' }
+  })
+});
+````
+````bash
+curl -X POST https://your-webhook-url.com/webhook \
+  -H "Content-Type: application/json" \
+  -d '{
+    "event": "workflow.completed",
+    "data": { "id": "123", "status": "success" }
+  }'
+````
+</Request>
+
+<Response tabs="200,400">
+````json
+{
+  "status": "success",
+  "received": true
+}
+````
+````json
+{
+  "error": "Invalid signature"
+}
+````
+</Response>
+
+## Custom API Extensions
+
+Build custom integrations using our API. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
+
+<ParamField path="projectId" param-type="string" required="true">
+  Your project identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+<ParamField query="format" param-type="string" required="false">
+  Response format: `json` or `xml`.
+</ParamField>
+
+<Callout kind="alert">
+Always use HTTPS and rotate your API keys regularly for security.
+</Callout>
+
+## Integration Flow
+
+```mermaid
+graph TD
+    A[InfoThoughts Data] --> B[Trigger Event]
+    B --> C{AWS S3?}
+    C -->|Yes| D[Store File]
+    C -->|No| E{Slack?}
+    E -->|Yes| F[Send Notification]
+    E -->|No| G[Webhook/API]
+    G --> H[External Service]
+```
+
+## Best Practices
+
+- Test integrations in a staging environment first.
+- Monitor logs in the dashboard for failures.
+- Use environment variables for secrets like `{API_KEY}` and `{AWS_SECRET_ACCESS_KEY}`.
+
+<Expandable title="Advanced Troubleshooting" default-open="false">
+Common issues include mismatched regions for S3 or invalid webhook signatures. Check the dashboard logs at `https://dashboard.example.com/logs`.
+</Expandable>
